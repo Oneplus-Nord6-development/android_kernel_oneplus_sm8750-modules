@@ -278,6 +278,24 @@ static int hbp_device_dt_parse(struct hbp_core *hbp, struct hbp_device *hbp_dev)
 	return 0;
 }
 
+static ssize_t double_tap_pressed_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct hbp_device *hbp_dev = dev_get_drvdata(dev);
+
+	return sysfs_emit(buf, "%d\n", atomic_xchg(&hbp_dev->double_tap_pressed, 0));
+}
+static DEVICE_ATTR_RO(double_tap_pressed);
+
+static ssize_t single_tap_pressed_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct hbp_device *hbp_dev = dev_get_drvdata(dev);
+
+	return sysfs_emit(buf, "%d\n", atomic_xchg(&hbp_dev->single_tap_pressed, 0));
+}
+static DEVICE_ATTR_RO(single_tap_pressed);
+
 static int hbp_create_dev(struct hbp_core *hbp, struct hbp_device *hbp_dev, int id)
 {
 	struct device *dev;
@@ -295,6 +313,11 @@ static int hbp_create_dev(struct hbp_core *hbp, struct hbp_device *hbp_dev, int 
 		hbp_fatal("Failed to create device\n");
 		goto err_class;
 	}
+
+	hbp_dev->ctrl_dev = dev;
+	if (device_create_file(dev, &dev_attr_double_tap_pressed) ||
+	    device_create_file(dev, &dev_attr_single_tap_pressed))
+		hbp_err("Failed to create tap nodes\n");
 
 	return 0;
 
@@ -643,6 +666,22 @@ static void hbp_gesture_report(struct hbp_device *hbp_dev, struct gesture_info *
 		    gesture->type <= FP_GESTURE_RELEASE) {
 			gesture->id = hbp_dev->id;
 			hbp_core_set_gesture_coord(gesture);
+
+			/* Taps go to the wake sensor nodes, the framework decides whether to wake */
+			if ((gesture->type == DoubleTap || gesture->type == SingleTap) && hbp_dev->ctrl_dev) {
+				bool dtap = gesture->type == DoubleTap;
+				ktime_t now = ktime_get();
+
+				/* Firmware only reports single taps here, pair them into a double tap */
+				if (!dtap && hbp_dev->last_tap && ktime_ms_delta(now, hbp_dev->last_tap) < 500)
+					dtap = true;
+				hbp_dev->last_tap = dtap ? 0 : now;
+
+				atomic_set(dtap ? &hbp_dev->double_tap_pressed : &hbp_dev->single_tap_pressed, 1);
+				sysfs_notify(&hbp_dev->ctrl_dev->kobj, NULL,
+					     dtap ? "double_tap_pressed" : "single_tap_pressed");
+				return;
+			}
 
 			keycode = gesture->type == DoubleTap ? KEY_WAKEUP :
 				  KEY_GESTURE_START + gesture->type;

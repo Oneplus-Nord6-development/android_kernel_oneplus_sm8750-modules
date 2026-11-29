@@ -334,6 +334,11 @@ struct hbp_device {
 	/* edge grip for fingerprint */
 	bool fp_grip_support;
 	atomic_t fp_grip_hold; /* shared by IRQ writer and resume reader, use atomic to avoid TOCTOU */
+	/* tap wake sensor nodes */
+	struct device *ctrl_dev;
+	atomic_t double_tap_pressed;
+	atomic_t single_tap_pressed;
+	ktime_t last_tap;
 	int fp_grip_enable;
 };
 
