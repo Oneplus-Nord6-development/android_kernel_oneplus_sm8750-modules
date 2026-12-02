@@ -1,7 +1,7 @@
 #include <linux/module.h>
 #include "debug.h"
 
-int debug_level = LOG_LEVEL_INFO;
+int debug_level = LOG_LEVEL_WARN;
 EXPORT_SYMBOL(debug_level);
 
 void set_debug_level(int new_level)

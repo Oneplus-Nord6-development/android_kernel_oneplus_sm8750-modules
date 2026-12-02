@@ -66,7 +66,7 @@
 
 /* -------------------- parameters -------------------- */
 /* log level config */
-unsigned int oplus_adfr_log_level = OPLUS_ADFR_LOG_LEVEL_DEBUG;
+unsigned int oplus_adfr_log_level = OPLUS_ADFR_LOG_LEVEL_WARN;
 EXPORT_SYMBOL(oplus_adfr_log_level);
 /* dual display id */
 unsigned int oplus_adfr_display_id = OPLUS_ADFR_PRIMARY_DISPLAY;

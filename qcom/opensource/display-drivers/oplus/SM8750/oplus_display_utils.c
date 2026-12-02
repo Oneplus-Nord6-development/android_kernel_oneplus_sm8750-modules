@@ -47,7 +47,7 @@ bool g_gamma_regs_read_done = false;
 EXPORT_SYMBOL(g_gamma_regs_read_done);
 
 /* log level config */
-unsigned int oplus_display_log_level = OPLUS_LOG_LEVEL_INFO;
+unsigned int oplus_display_log_level = OPLUS_LOG_LEVEL_WARN;
 unsigned int oplus_display_trace_enable = OPLUS_DISPLAY_DISABLE_TRACE;
 unsigned int oplus_display_log_type = OPLUS_DEBUG_LOG_DISABLED;
 

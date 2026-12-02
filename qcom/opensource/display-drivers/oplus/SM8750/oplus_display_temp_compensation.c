@@ -44,7 +44,7 @@ struct LCM_setting_table {
 extern int dsi_display_read_panel_reg(struct dsi_display *display, u8 cmd,
 		void *data, size_t len);
 /* log level config */
-unsigned int oplus_temp_compensation_log_level = OPLUS_TEMP_COMPENSATION_LOG_LEVEL_DEBUG;
+unsigned int oplus_temp_compensation_log_level = OPLUS_TEMP_COMPENSATION_LOG_LEVEL_WARN;
 EXPORT_SYMBOL(oplus_temp_compensation_log_level);
 /* temp compensation global structure */
 static struct oplus_temp_compensation_params g_oplus_temp_compensation_params = {0};
