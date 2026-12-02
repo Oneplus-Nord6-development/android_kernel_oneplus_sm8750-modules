@@ -52,7 +52,7 @@
 
 #define RW_Kernel_ENG
 
-#define DEBUG
+/* #define DEBUG */
 #undef FMDBG
 #define FMDBG(fmt, args...) pr_debug("rtc6226: " fmt, ##args)
 
