@@ -27,7 +27,7 @@
 #include "ufcs_debug.h"
 #endif
 
-int ufcs_log_level = LOG_LEVEL_INFO;
+int ufcs_log_level = LOG_LEVEL_ERR;
 module_param(ufcs_log_level, int, 0644);
 MODULE_PARM_DESC(ufcs_log_level, "ufcs log level");
 

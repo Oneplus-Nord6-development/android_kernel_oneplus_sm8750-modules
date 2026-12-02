@@ -20,7 +20,7 @@
 #include <oplus_chg_ic.h>
 #include <oplus_mms.h>
 
-int oplus_log_level = LOG_LEVEL_INFO;
+int oplus_log_level = LOG_LEVEL_ERR;
 module_param(oplus_log_level, int, 0644);
 MODULE_PARM_DESC(oplus_log_level, "debug log level");
 EXPORT_SYMBOL(oplus_log_level);
