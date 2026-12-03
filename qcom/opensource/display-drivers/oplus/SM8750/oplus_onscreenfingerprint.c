@@ -2277,9 +2277,8 @@ int oplus_ofp_lhbm_handle(void *dsi_display)
 	bl_level = display->panel->bl_config.bl_level;
 	OFP_DEBUG("bl_level=%u\n", bl_level);
 
-	if (p_oplus_ofp_params->fp_press && bl_level
-			&& (p_oplus_ofp_params->hbm_enable & OPLUS_OFP_PROPERTY_DIM_LAYER
-				|| p_oplus_ofp_params->hbm_enable & OPLUS_OFP_PROPERTY_FINGERPRESS_LAYER)) {
+	/* legacy FingerprintManager clients draw no dim/fingerpress layer */
+	if (p_oplus_ofp_params->fp_press && bl_level) {
 		rc = oplus_ofp_set_panel_hbm(c_conn, true);
 		if (rc) {
 			OFP_ERR("failed to set panel hbm on\n");
